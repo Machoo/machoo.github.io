@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Conclusions - ND-GAIN from EPI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<nav class="nav_bar">
+    <div class="nav_title">ND-GAIN<br>from EPI</div>
+    <a class="nav_link" href="./NeuralNetsProjectIntroduction.html">Introduction</a>
+    <a class="nav_link" href="./NeuralNetsProjectDataAndPrep.html">Data and Prep</a>
+    <a class="nav_link" href="./NeuralNetsProjectAnalysis.html">Analysis</a>
+    <a class="nav_link" href="./NeuralNetsProjectResults.html">Results</a>
+    <a class="nav_link" href="./NeuralNetsProjectConclusions.html">Conclusions</a>
+</nav>
+
+<body>
+    <div class="main">
+        <div class="page_header_container">
+            <h1>
+                CSCI 5122 Neural Networks:<br>ND-GAIN from EPI:<br>Conclusions
+            </h1>
+        </div>
+
+        <section class="card" aria-label="Importances Analysis">
+            <p>
+                The most important conclusions to draw from the results of this project are in the feature importances.
+                The first feature to look at was the worst for the model's performance: Species Protection Index.
+                It appears that this feature was either highly uncorrelated with a country's risk from climate change, or was counter-intuitive to the model in some way.
+            </p>
+            <p>
+                The next set of features of interest are the best-performing.
+                The first of these is Sulfur Dioxide Exposure.
+                This is a unique metric as Sulfur Dioxide is a pollutant, making it immediately dangerous to people, but which also acts to cool the planet like a counter to global warming.
+                It seems most likely that Sulfur Dioxide Exposure was so important to the model because of its disastrous effects on people's health.
+                This downside appears to have strongly outweighed its benefits against global warming within the model.
+            </p>
+            <p>
+                The next two most powerful features were Household Solid Fuels and Controlled Solid Waste.
+                The former of these two is a measure of the life-years lost as a result of household solid fuels being burned.
+                These feature likely represent no more than how developed a nation is.
+                Danger from burning fuel indoors indicates ventilation not being widely available, and a lack of an ability to control solid waste indicates a lack of infrastructure for many people within that country.
+                Many of the EPIs function similarly to these two features in being measures of a country's development, which is unsurprisingly correlated with how prepared it might be for the effects of climate change.
+            </p>
+            <p>
+                The final result to analyze is the most surprising one:
+                The outrageous importance of Wetland Area to the model.
+                This feature's predictive power is inexplicable, as it seems to have no relation to a country's actions or capabilities at large.
+                Wetland Loss, a feature derived from this one, would intuitively be a measure of how much the wetland ecosystem of a country has already been impacted by climate change and industrialization.
+                However, the raw area of wetland is significantly more impactful than any other feature.
+            </p>
+        </section>
+
+        <section class="card" aria-label="Project Conclusion">
+            <p>
+                To conclude this project, the results were dissatisfactory.
+                First, the accuracy that the model was able to attain was below any standard threshold for reliability or usability.
+                On its own this was not enough to disqualify the model, as it also performed perfectly at differentiating high versus low risk countries.
+            </p>
+            <p>
+                In addition to that positive, the performance of the model was not the central focus of this project.
+                Instead, the focus on feature importances turned out to have results that were even more difficult to manage.
+                Many of the feature importances observed from the model were unintuitive, and while most of the extreme features were explainable there was one clear outlier.
+                Wetland Area being so important to the model is unexplainable at present, but also cannot be written off as a true outlier due to its observed effect when removed from the neural network.
+                This throws the analysis of the entire feature importance results into question if such an innocuous feature can be so important to predictions.
+                However, the project still yielded interesting results that are applicable to the real world.
+            </p>
+            <p>
+                However, the project still yielded interesting results that are applicable to the real world.
+                The simplest of these results is that highly-developed countries have an advantage to being prepared for climate change.
+                This result is not particularly novel, but it does at least reaffirm widely-established norms about climate change risk.
+                Beyond that, results such as Sulfur Dioxide Exposure hint that some pollutants are more dangerous to the general populace than others, seemingly independent of their effects that do not immediately interact with people.
+                These results put the project in the space of being broadly difficult to interpret, while still being worthwhile and noteworthy.
+            </p>
+        </section>
+    </div>
+</body>
+
+</html>

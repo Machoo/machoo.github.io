@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Results - ND-GAIN from EPI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<nav class="nav_bar">
+    <div class="nav_title">ND-GAIN<br>from EPI</div>
+    <a class="nav_link" href="./NeuralNetsProjectIntroduction.html">Introduction</a>
+    <a class="nav_link" href="./NeuralNetsProjectDataAndPrep.html">Data and Prep</a>
+    <a class="nav_link" href="./NeuralNetsProjectAnalysis.html">Analysis</a>
+    <a class="nav_link" href="./NeuralNetsProjectResults.html">Results</a>
+    <a class="nav_link" href="./NeuralNetsProjectConclusions.html">Conclusions</a>
+</nav>
+
+<body>
+    <div class="main">
+        <div class="page_header_container">
+            <h1>
+                CSCI 5122 Neural Networks:<br>ND-GAIN from EPI:<br>Results
+            </h1>
+        </div>
+
+        <section class="card" aria-label="Epochs Graphs">
+            <p>
+                The first results to look at are the loss and accuracy over the epochs.
+            </p>
+            <img src="./Images/Results_Epochs.png" alt="Graphs showing loss and accuracy over the epochs">
+        </section>
+
+        <section class="card" aria-label="Epochs Analysis">
+            <p>
+                The loss-over-epochs graph shows slight overfitting after approximately 30 epochs, but is not particularly meaningful.
+                The accuracy-over-epochs graph is more notable.
+                It shows the validation accuracy increasing to a mostly stable level then remaining consistent afterwards.
+                It is also visible in the different between training and validation accuracy how few data points there were in the latter set, as well as the test set, by the roughness of the "curve".
+            </p>
+            <p>
+                In addition to those graphs were the final test loss (1.05) and test accuracy (68.97%).
+                As established in the model description in the Analysis, the validation accuracy was approximately maximized using the model architecture.
+                In effect, this test accuracy is likely the highest that this model could produce.
+            </p>
+            <p>
+                Unfortunately, this score is insufficient for the model to be considered reliable.
+                The performance of nearly 70% accuracy is well below an acceptable level, but it does not invalidate the model.
+                The confusion matrix for this model reveals that, while its performance overall was lackluster, it did perform very well at not confusing low and high risk countries.
+            </p>
+            <img src="./Images/Results_CM.png" alt="Confusion matrix for the ANN">
+            <div class="image_caption">
+                Confusion matrix for the ANN.
+            </div>
+            <p>
+                The model never mis-identified countries at low risk as being at high risk and, more importantly, was consistent vice-versa.
+                A high-risk country never being predicted as low-risk indicates that this model could be more useful in analyzing extreme edge cases, rather than the many countries that fall towards normal risk.
+            </p>
+        </section>
+
+        <section class="card" aria-label="Importances">
+            <p>
+                Following that analysis were the results of permutation importance, shown in this graph:
+            </p>
+            <img src="./Images/Results_Importances.png" alt="Feature importances">
+            <p>
+                Starting from the bottom of the graph, the features with the lowest and negative loss increases are likely unimportant or actively detrimental to the model's predictive power.
+                The lowest features could potentially be removed from the model (requiring it to be retrained as well) with enough justification.
+                The lowest-scoring feature is SPI, or Species Protection Index.
+                This is a measure of the area available to endangered species within each country.
+                This feature also sets a trend throughout the extremes of this graph that the results are difficult to interpret.
+                That will be covered thoroughly in the conclusion to this project.
+            </p>
+            <p>
+                Near the top of the graph are the features that were most impactful to the model's predictions.
+                Excluding the outlier at the top, these include SOE (Sulfur Dioxide Exposure), HAD (Household Solid Fuels), and MSW (Controlled Solid Waste).
+                Finally, the most important feature by far was WTA, or Wetland Area.
+                As a final test to ensure that this was not an error, the model was retrained with the WTA feature removed.
+                The result of this was a test accuracy 5 percentage points lower, which shows that this feature really was as important as this graph shows.
+            </p>
+        </section>
+    </div>
+</body>
+
+</html>

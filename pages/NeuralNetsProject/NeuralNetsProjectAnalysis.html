@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis - ND-GAIN from EPI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<nav class="nav_bar">
+    <div class="nav_title">ND-GAIN<br>from EPI</div>
+    <a class="nav_link" href="./NeuralNetsProjectIntroduction.html">Introduction</a>
+    <a class="nav_link" href="./NeuralNetsProjectDataAndPrep.html">Data and Prep</a>
+    <a class="nav_link" href="./NeuralNetsProjectAnalysis.html">Analysis</a>
+    <a class="nav_link" href="./NeuralNetsProjectResults.html">Results</a>
+    <a class="nav_link" href="./NeuralNetsProjectConclusions.html">Conclusions</a>
+</nav>
+
+<body>
+    <div class="main">
+        <div class="page_header_container">
+            <h1>
+                CSCI 5122 Neural Networks:<br>ND-GAIN from EPI:<br>Analysis
+            </h1>
+        </div>
+
+        <section class="card" aria-label="Analysis Introduction">
+            <p>
+                The centerpiece of this project was a simple Artificial Neural Network.
+                The model itself was unremarkable in its design and architecture.
+                It was kept simple to facilitate the more interesting aspect of the project, feature importance analysis.
+            </p>
+            <p>
+                The architecture of the ANN is based on the simple models constructed in class.
+                Throughout development different shapes and sizes were informally tested but other designs tended to have poorer validation metrics.
+                Of note is that any larger versions of this architecture very swiftly fell into overfitting, while smaller versions tended to more gradually lose performance.
+                The excerpt of code below shows the final model architecture.
+            </p>
+            <img src="./Images/Analysis_Architecture.png" alt="Code showing the ANN architecture">
+        </section>
+
+        <section class="card" aria-label="Permutation Importance">
+            <p>
+                Following the training of the model was the unique aspect of the project: Permutation Importance.
+                This is a method that was not covered in class that aims to recreate the availability of feature importances seen in simpler types of models such as linear regression.
+                The method works by shuffling (or "permuting") every entry in a given column then re-running the model to make predictions.
+                The shuffled column effectively loses whatever information it may have contained that would have contributed to the model.
+                In practice, this means that a drop in accuracy due to a nullified feature indicates that the feature was important to the predictive power of the model.
+                The design of permutation importance has the added benefit of not requiring the neural network to be retrained for each tested feature, which otherwise would have been a significant time cost.
+            </p>
+        </section>
+
+        <section class="card" aria-label="Code">
+            <p>
+                The code used to complete this project is available from this link:
+            </p>
+            <code class="wrap">
+                https://github.com/Machoo/NeuralNetsProject <br><br><br>
+            </code>
+        </section>
+    </div>
+</body>
+
+</html>

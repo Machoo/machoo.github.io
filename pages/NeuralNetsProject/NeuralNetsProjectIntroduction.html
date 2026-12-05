@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Introduction - ND-GAIN from EPI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<nav class="nav_bar">
+    <div class="nav_title">ND-GAIN<br>from EPI</div>
+    <a class="nav_link" href="./NeuralNetsProjectIntroduction.html">Introduction</a>
+    <a class="nav_link" href="./NeuralNetsProjectDataAndPrep.html">Data and Prep</a>
+    <a class="nav_link" href="./NeuralNetsProjectAnalysis.html">Analysis</a>
+    <a class="nav_link" href="./NeuralNetsProjectResults.html">Results</a>
+    <a class="nav_link" href="./NeuralNetsProjectConclusions.html">Conclusions</a>
+</nav>
+
+<body>
+    <div class="main">
+        <div class="page_header_container">
+            <h1>
+                CSCI 5122 Neural Networks:<br>ND-GAIN from EPI:<br>Introduction
+            </h1>
+        </div>
+
+        <section class="card" aria-label="Project Introduction">
+            <p>
+                This project is an analysis of what ecological factors might be the most impactful towards a country at risk from climate change.
+                This analysis is based on two important pieces of information:
+                First, a dataset containing Environmental Performance Indicators (EPIs), and second, the Notre Dame Global Adaptation Initiative (ND-GAIN).
+            </p>
+            <p>
+                The ND-GAIN is a metric calculated by Notre Dame with the intent to describe how at-risk each country is due to climate change.
+                For the purpose of this project, the method used to calculate the metric and the underlying data are purposefully unknown.
+                This leads into the first goal of this project:
+                Can a neural network be built that can independently recreate the ND-GAIN using the EPI dataset?
+            </p>
+            <p>
+                Climate change is a massive and multi-faceted process that can be viewed and analyzed from many angles.
+                For this project, the focus is on the EPI dataset and how it captures some aspects of climate change.
+                The dataset includes some clear connections to climate change, such as greenhouse gas emissions, as well as some less obvious features, such as wetland area loss.
+                While this dataset cannot show the entirety of climate change it does provide statistics about many related atmospheric and ecological facets of the problem.
+            </p>
+            <img src="./Images/Introduction_Variables_Chart.png" alt="Table Summarizing Ecological Factors">
+            <div class="image_caption">
+                A table briefly describing the ecological variables covered in a dataset provided by NASA.
+            </div>
+        </section>
+
+        <section class="card" aria-label="Project Application">
+            <p>
+                The segment of this project already covered is an interesting problem to attempt to solve, but the reality of the situation is that simply building a model to predict an already calculated value is not valuable.
+                This leads to the second goal of this project:
+                Analyzing the importances of each feature in predicting that value.
+                This can give insights into which of the EPIs are the most impactful in determining a country's risk due to climate change.
+            </p>
+            <p>
+                This segment of the project represents the bulk of the interesting results, and so will be discussed in more detail later.
+                It represents the method by which a regular neural network can be used for analysis of features, rather than solely predicting a value.
+            </p>
+        </section>
+    </div>
+</body>
+
+</html>

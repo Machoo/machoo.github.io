@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Data and Prep - ND-GAIN from EPI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<nav class="nav_bar">
+    <div class="nav_title">ND-GAIN<br>from EPI</div>
+    <a class="nav_link" href="./NeuralNetsProjectIntroduction.html">Introduction</a>
+    <a class="nav_link" href="./NeuralNetsProjectDataAndPrep.html">Data and Prep</a>
+    <a class="nav_link" href="./NeuralNetsProjectAnalysis.html">Analysis</a>
+    <a class="nav_link" href="./NeuralNetsProjectResults.html">Results</a>
+    <a class="nav_link" href="./NeuralNetsProjectConclusions.html">Conclusions</a>
+</nav>
+
+<body>
+    <div class="main">
+        <div class="page_header_container">
+            <h1>
+                CSCI 5122 Neural Networks:<br>ND-GAIN from EPI:<br>Data and Prep
+            </h1>
+        </div>
+
+        <section class="card" aria-label="EPI Introduction">
+            <p>
+                The first and most important dataset for this project contained the Environmental Performance Indicators.
+                This dataset was sourced from NASA Earthdata at this link:
+            </p>
+            <code class="wrap">
+                https://www.earthdata.nasa.gov/data/catalog/sedac-ciesin-sedac-epi-2022-2022.00#overview <br><br><br>
+            </code>
+            <p>
+                The original is actually a timeseries, containing records of EPIs across countries across years from 1995 to 2022.
+                Unfortunately, many variables were not recorded after 2020 and were inconsistently recorded even before then.
+                The table below shows when each EPI was recorded using colored-in boxes.
+            </p>
+            <img src="./Images/DataPrep_Temporal_Coverage.png" alt="Table showing the temporal availability of each feature">
+            <div class="image_caption">
+                A table showing the temporal coverage of each feature.
+            </div>
+        </section>
+
+        <section class="card" aria-label="EPI Snapshot">
+            <p>
+                Given the lack of coverage after 2019, this project focuses on a snapshot of the dataset in 2019 and 2020.
+                For this step of data cleaning all available values from 2020 were extracted.
+                Then, all available values from 2019 were extracted and added to the existing 2020 snapshot.
+                This ensured that more recent information was not overwritten.
+            </p>
+            <p>
+                With the snapshot created the next step was cleaning the dataset.
+                This was a simple process as most of the data was not problematic.
+                Errors in recording were easy to identify by the values -7777, -8888, and -9999.
+                These missing values were filled in with the column mean.
+            </p>
+            <p>
+                The option to drop rows of the dataframe with missing values was considered but not pursued.
+                Following cleaning, the dataframe contained 187 countries.
+                For the purpose of building a neural network this is a small size, so deleting further records would have been highly detrimental.
+            </p>
+        </section>
+
+        <section class="card" aria-label="ND-GAIN">
+            <p>
+                The secondary dataset for this project was the ND-GAIN, available at this link:
+            </p>
+            <code class="wrap">
+                https://gain.nd.edu/our-work/country-index/ <br><br><br>
+            </code>
+            
+            <p>
+                This is a single column representing a country's index in the ND-GAIN framework.
+                For this project this index was converted into a categorical variable, classifying a country's risk as Low, Normal, or High.
+            </p>
+            <p>
+                The ND-GAIN was combined with the EPI dataframe by each country's ISO code.
+                This feature made stitching the two datasets together remarkably simple.
+                With them combined, the data and preparations were complete.
+            </p>
+        </section>
+    </div>
+</body>
+
+</html>
